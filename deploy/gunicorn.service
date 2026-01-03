@@ -1,0 +1,20 @@
+[Unit]
+Description=Gunicorn for art-classifier
+After=network.target
+
+[Service]
+User=dosv8211
+Group=www-data
+WorkingDirectory=/home/dosv8211/classifier/backend
+Environment=DJANGO_SETTINGS_MODULE=backend.settings
+Environment=PATH=/home/dosv8211/classifier/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin
+ExecStart=/usr/bin/env gunicorn \
+  backend.wsgi:application \
+  --bind 127.0.0.1:8000 \
+  --workers 1 \
+  --threads 1 \
+  --timeout 120
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

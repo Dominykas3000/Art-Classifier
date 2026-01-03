@@ -1,0 +1,91 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  @apply text-base-black antialiased min-h-screen font-sans;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+
+h1 {
+  @apply text-3xl font-bold mx-auto w-fit;
+}
+
+h2 {
+  @apply text-2xl font-bold;
+}
+
+h3 {
+  @apply text-xl;
+}
+
+h4 {
+  @apply text-lg;
+}
+
+h5 {
+  @apply text-base;
+}
+
+a {
+  @apply text-base-black hover:underline transition-all duration-200;
+}
+
+input {
+  @apply p-2 border border-base-black text-base-black rounded-lg outline-none focus:border-light-black transition-colors duration-200 focus:outline-none;
+}
+
+input:focus {
+  transition: all 0.3s ease-in-out;
+}
+
+.container {
+  @apply max-w-7xl mx-auto ;
+}
+
+.btn-primary {
+  @apply bg-base-button-primary text-white font-medium px-4 py-2 border border-base-black rounded-lg hover:bg-light-black hover:border-light-black transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-primary:hover {
+  transition: all 0.3s ease-in-out;
+  filter: drop-shadow(0 0 4px #646cffaa);
+}
+
+.bordered-container {
+  @apply px-4;
+}
+
+.bordered-container>div {
+  @apply p-4 md:max-w-6xl mx-auto;
+}
+
+.bordered-container-list:nth-child(odd) {
+  @apply pl-4 pr-0 flex justify-end;
+}
+
+.bordered-container-list:nth-child(odd)>div {
+  @apply  border-base-black p-4;
+}
+
+.bordered-container-list:nth-child(even) {
+  @apply pr-4 pl-0 flex justify-start;
+}
+
+.bordered-container-list:nth-child(even)>div {
+  @apply p-4;
+}
+
+.bordered-container-list>div {
+  @apply md:max-w-[575.05px] w-full;
+}
